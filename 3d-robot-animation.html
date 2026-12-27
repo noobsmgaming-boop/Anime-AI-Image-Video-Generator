@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Robot City Animation</title>
+<style>
+:root{--cyan:#58ecff;--pink:#ff58d7;--night:#070a24}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--night);font-family:system-ui,sans-serif}
+body{display:grid;place-items:center;color:#dffbff}
+.scene{position:relative;width:100vw;height:100vh;overflow:hidden;perspective:900px;background:radial-gradient(circle at 75% 24%,#ff5ab8 0 3%,transparent 4%),linear-gradient(#070a24 0%,#15174b 60%,#2a1c52 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#b9f7ff 1px,transparent 1px),radial-gradient(#fff 1px,transparent 1px);background-size:73px 59px,113px 97px;background-position:8px 13px,33px 44px;opacity:.6}
+.moon{position:absolute;right:15%;top:13%;width:92px;height:92px;border-radius:50%;background:#ff75dc;box-shadow:0 0 35px #ff75dc;opacity:.85}
+.city{position:absolute;left:0;right:0;bottom:30%;height:35%;display:flex;align-items:end;gap:1.2vw;padding:0 3vw;transform:translateZ(-120px)}
+.building{position:relative;width:5vw;min-width:28px;background:linear-gradient(90deg,#131b4a,#293b77,#111a42);border:1px solid #4e83ba;box-shadow:0 0 13px #244a91;animation:rise 5s ease-in-out infinite alternate}
+.building:before{content:"";position:absolute;inset:8px 7px;background:repeating-linear-gradient(0deg,transparent 0 11px,#63dff6 12px 15px),repeating-linear-gradient(90deg,transparent 0 10px,#ff5adf 11px 14px);opacity:.7}
+.building:nth-child(2n){animation-delay:-1.8s}.building:nth-child(3n){animation-delay:-3s}
+.horizon{position:absolute;left:0;right:0;bottom:30%;height:2px;background:var(--cyan);box-shadow:0 0 24px var(--cyan)}
+.road{position:absolute;left:0;right:0;bottom:0;height:31%;background:linear-gradient(#182653,#050817);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);transform:translateZ(0)}
+.road:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8%,#2b5a87 8.2% 8.4%);transform:perspective(250px) rotateX(60deg);opacity:.65}
+.road:after{content:"";position:absolute;left:50%;top:4%;width:4px;height:95%;background:repeating-linear-gradient(#8ef7ff 0 34px,transparent 34px 68px);box-shadow:0 0 16px #8ef7ff;transform:rotateX(55deg)}
+.robot{position:absolute;left:50%;bottom:12%;width:150px;height:285px;transform:translateX(-50%) translateZ(100px);transform-style:preserve-3d;animation:walk 2s ease-in-out infinite}
+.shadow{position:absolute;left:50%;bottom:-8px;width:180px;height:30px;border-radius:50%;background:#0008;filter:blur(8px);transform:translateX(-50%) rotateX(70deg)}
+.head,.body,.limb,.foot{position:absolute;border:2px solid #a4f6ff;box-shadow:inset -10px -10px 22px #17295c,0 0 18px #58ecff8a;background:linear-gradient(135deg,#e6fbff,#6b8bd5 55%,#26386b);border-radius:20px}
+.head{left:25px;top:0;width:100px;height:76px;border-radius:28px;animation:headbob 2s ease-in-out infinite}
+.face{position:absolute;left:15px;right:15px;top:24px;height:30px;border-radius:14px;background:#08112c;box-shadow:0 0 12px #000 inset}
+.eye{position:absolute;top:10px;width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}.eye:first-child{left:20px}.eye:last-child{right:20px}
+.antenna{position:absolute;left:48px;top:-28px;width:3px;height:28px;background:var(--cyan);box-shadow:0 0 9px var(--cyan)}.antenna:after{content:"";position:absolute;left:-5px;top:-10px;width:12px;height:12px;border-radius:50%;background:#ffe86e;box-shadow:0 0 16px #ffe86e}
+.body{left:15px;top:87px;width:120px;height:112px;border-radius:28px}
+.panel{position:absolute;left:30px;top:30px;width:60px;height:38px;border-radius:12px;background:#101a3c;border:1px solid var(--cyan);box-shadow:0 0 10px #58ecff55}
+.panel:after{content:"";position:absolute;left:12px;right:12px;top:17px;height:4px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.limb{width:25px;height:88px;border-radius:16px;transform-origin:top center}
+.arm{top:99px}.arm.left{left:-3px;transform:rotate(24deg);animation:armleft 2s ease-in-out infinite}.arm.right{right:-3px;transform:rotate(-24deg);animation:armright 2s ease-in-out infinite}
+.leg{top:185px;width:28px;height:83px}.leg.left{left:38px;animation:legleft 2s ease-in-out infinite}.leg.right{right:38px;animation:legright 2s ease-in-out infinite}
+.foot{width:43px;height:18px;top:265px;border-radius:12px;background:#1b2c5a}.foot.left{left:25px;transform:rotate(-8deg)}.foot.right{right:25px;transform:rotate(8deg)}
+.title{position:absolute;left:24px;bottom:22px;letter-spacing:.16em;font-size:12px;color:#b6dfff;opacity:.8}
+@keyframes rise{from{transform:scaleY(.92)}to{transform:scaleY(1.06)}}@keyframes walk{0%,100%{transform:translateX(-50%) translateY(0) translateZ(100px)}50%{transform:translateX(-50%) translateY(-7px) translateZ(100px)}}@keyframes headbob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}@keyframes armleft{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}@keyframes armright{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}@keyframes legleft{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}@keyframes legright{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@media(max-width:600px){.robot{transform:translateX(-50%) scale(.8) translateZ(100px)}.city{gap:2vw}.title{font-size:10px}}
+</style>
+</head>
+<body>
+<main class="scene" aria-label="Animated 3D robot in a futuristic city">
+  <div class="stars"></div><div class="moon"></div><div class="city" id="city"></div><div class="horizon"></div><div class="road"></div>
+  <div class="robot">
+    <div class="shadow"></div><div class="antenna"></div><div class="head"><div class="face"><i class="eye"></i><i class="eye"></i></div></div>
+    <div class="body"><div class="panel"></div></div>
+    <div class="limb arm left"></div><div class="limb arm right"></div><div class="limb leg left"></div><div class="limb leg right"></div>
+    <div class="foot left"></div><div class="foot right"></div>
+  </div>
+  <div class="title">3D ROBOT CITY • CINEMATIC LOOP</div>
+</main>
+<script>
+const city=document.querySelector('#city');
+for(let i=0;i<20;i++){const b=document.createElement('div');b.className='building';b.style.height=(18+Math.random()*82)+'%';b.style.opacity=.55+Math.random()*.45;city.appendChild(b)}
+</script>
+</body>
+</html>
