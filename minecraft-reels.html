@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block Party Reel</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#111;color:#fff;font-family:Arial,sans-serif}
+body{display:grid;place-items:center;padding:18px}
+.reel{position:relative;width:min(100vw - 24px,430px);aspect-ratio:9/16;overflow:hidden;border-radius:24px;background:linear-gradient(#5fd5ff 0 42%,#9bf36b 43% 66%,#2b7a41 67%);box-shadow:0 18px 60px #0009;isolation:isolate}
+.sun{position:absolute;right:12%;top:10%;width:70px;height:70px;border-radius:50%;background:#ffe36b;box-shadow:0 0 30px #fff1a1}
+.cloud{position:absolute;left:8%;top:16%;width:90px;height:24px;background:#fff8;border-radius:20px;filter:blur(1px)}.cloud:after{content:"";position:absolute;left:35px;bottom:0;width:45px;height:34px;background:#fff8;border-radius:50%}
+.cloud.c2{left:auto;right:-5%;top:28%;transform:scale(.8)}
+.hud{position:absolute;z-index:5;inset:18px 16px auto;display:flex;justify-content:space-between;align-items:start;text-shadow:0 3px 5px #0008}
+h1{margin:0;font-size:24px;letter-spacing:2px}p{margin:4px 0;font-size:11px;font-weight:bold;opacity:.9}
+.badge{padding:8px 10px;border-radius:99px;background:#111b;color:#fff;border:1px solid #fff5;font-size:11px}
+.stage{position:absolute;inset:0;perspective:750px;transform-style:preserve-3d}
+.ground{position:absolute;left:-10%;bottom:13%;width:120%;height:38%;background:repeating-linear-gradient(0deg,#5bc24b 0 25px,#45a83e 26px 50px),repeating-linear-gradient(90deg,transparent 0 50px,#2f8c38 51px 53px);transform:rotateX(57deg) translateZ(-80px);transform-origin:bottom;opacity:.95}
+.block{position:absolute;width:25px;height:25px;background:#6fda51;border:2px solid #237733;box-shadow:inset 5px 5px #a0ef76,inset -5px -5px #3d9a3c}
+.block.b1{left:5%;bottom:31%;transform:rotate(12deg)}.block.b2{right:7%;bottom:37%;transform:rotate(-18deg);background:#78c5ed;border-color:#3978ad}.block.b3{left:16%;bottom:50%;background:#8c6a45;border-color:#4d3825}
+.avatar{position:absolute;bottom:21%;width:108px;height:220px;transform-style:preserve-3d;animation:jump 1.1s ease-in-out infinite;filter:drop-shadow(0 14px 8px #173d3088)}
+.avatar.a{left:14%;animation-delay:-.18s}.avatar.b{right:11%;animation-delay:-.58s}
+.head,.torso,.arm,.leg,.shoe{position:absolute;border:2px solid #263c40;box-shadow:inset 7px 7px #ffffff36,inset -7px -7px #0003}
+.head{left:20px;top:0;width:68px;height:68px;background:#b77b4d}
+.face{position:absolute;inset:18px 9px 14px;background:#7c4b31}
+.eye{position:absolute;top:12px;width:9px;height:9px;background:#171717;border:2px solid #e6d7b6}.eye:first-child{left:10px}.eye:last-child{right:10px}
+.mouth{position:absolute;left:20px;bottom:8px;width:27px;height:7px;background:#231613}
+.torso{left:18px;top:72px;width:72px;height:74px;background:#278bd1}.b .torso{background:#42bf46}
+.arm{top:78px;width:22px;height:70px;background:#b77b4d;transform-origin:top center;border-radius:5px}.arm.l{left:-2px;animation:armL .55s ease-in-out infinite alternate}.arm.r{right:-2px;animation:armR .55s ease-in-out infinite alternate}.b .arm{background:#54c956}
+.leg{top:143px;width:27px;height:62px;background:#273e9f;transform-origin:top center;border-radius:4px}.leg.l{left:22px;animation:legL .55s ease-in-out infinite alternate}.leg.r{right:22px;animation:legR .55s ease-in-out infinite alternate}.b .leg{background:#27742e}
+.shoe{top:198px;width:35px;height:18px;background:#222;border-radius:3px}.shoe.l{left:12px}.shoe.r{right:12px}
+.b .head{background:#49b94e;border-color:#1d5c2a}.b .face{inset:0;background:transparent}.b .eye{background:#151515;border-color:#18351c}.b .mouth{height:22px;width:22px;left:23px;bottom:10px;background:transparent;border:3px solid #173718}
+.b .mouth:before,.b .mouth:after{content:"";position:absolute;width:5px;height:5px;background:#173718}.b .mouth:before{left:-3px;top:-3px}.b .mouth:after{right:-3px;bottom:-3px}
+.vines{position:absolute;z-index:2;left:0;right:0;bottom:0;height:20%;background:linear-gradient(135deg,transparent 45%,#1d6d34 46% 52%,transparent 53%) 0 0/70px 70px,linear-gradient(45deg,transparent 45%,#257c35 46% 52%,transparent 53%) 0 30px/90px 80px;opacity:.8}
+.controls{position:absolute;z-index:8;left:16px;right:16px;bottom:16px;display:flex;gap:8px;align-items:center}
+button{border:0;border-radius:99px;padding:12px 18px;background:#ff3d88;color:#fff;font-weight:800;box-shadow:0 5px 15px #0006;cursor:pointer}button:active{transform:scale(.96)}.hint{font-size:11px;text-shadow:0 2px 4px #0008}
+@keyframes jump{0%,100%{transform:translateY(0) rotateZ(-2deg)}50%{transform:translateY(-17px) rotateZ(2deg)}}@keyframes armL{from{transform:rotate(35deg)}to{transform:rotate(-55deg)}}@keyframes armR{from{transform:rotate(-35deg)}to{transform:rotate(55deg)}}@keyframes legL{from{transform:rotate(15deg)}to{transform:rotate(-18deg)}}@keyframes legR{from{transform:rotate(-15deg)}to{transform:rotate(18deg)}}
+</style>
+</head>
+<body>
+<main class="reel">
+  <div class="sun"></div><div class="cloud"></div><div class="cloud c2"></div>
+  <div class="hud"><div><h1>BLOCK PARTY</h1><p>#minecraftstyle #reels</p></div><div class="badge">ORIGINAL BEAT</div></div>
+  <div class="stage"><div class="ground"></div><div class="block b1"></div><div class="block b2"></div><div class="block b3"></div>
+    <div class="avatar a"><div class="head"><div class="face"><i class="eye"></i><i class="eye"></i><div class="mouth"></div></div></div><div class="torso"></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div><div class="shoe l"></div><div class="shoe r"></div></div>
+    <div class="avatar b"><div class="head"><div class="face"><i class="eye"></i><i class="eye"></i><div class="mouth"></div></div></div><div class="torso"></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div><div class="shoe l"></div><div class="shoe r"></div></div>
+  </div>
+  <div class="vines"></div><div class="controls"><button id="play">▶ Play beat</button><span class="hint">Tap to start sound</span></div>
+</main>
+<script>
+let audio, timer, step=0;
+function kick(t){const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.2)}
+function hat(t){const b=audio.createBuffer(1,audio.sampleRate*.06,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=audio.createBufferSource(),g=audio.createGain();s.buffer=b;g.gain.value=.08;s.connect(g).connect(audio.destination);s.start(t)}
+function bass(t,n){const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=n;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.26)}
+function beat(){const t=audio.currentTime+.02, n=[110,110,147,165][step%4];if(step%4===0||step%4===2)kick(t);hat(t);bass(t,n);step++}
+document.querySelector('#play').onclick=async()=>{if(!audio){audio=new AudioContext();beat();timer=setInterval(beat,330);document.querySelector('#play').textContent='⏸ Pause beat'}else if(audio.state==='running'){await audio.suspend();clearInterval(timer);document.querySelector('#play').textContent='▶ Play beat'}else{await audio.resume();beat();timer=setInterval(beat,330);document.querySelector('#play').textContent='⏸ Pause beat'}};
+</script>
+</body>
+</html>
